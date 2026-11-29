@@ -25,5 +25,5 @@ jobs:
             platforms;android-34
             build-tools;34.0.0
 
-      - name: Build APK
+      - name: Build APk
         run: chmod +x gradlew && ./gradlew assembleDebug
