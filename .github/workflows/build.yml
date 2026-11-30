@@ -1,4 +1,3 @@
-
 name: Build Android APK
 
 on:
@@ -23,9 +22,9 @@ jobs:
           fi
           chmod +x gradlew
           ./gradlew assembleDebug
-          echo "=== البحث عن ملفات APK الناتجة ==="
-          find app/build/outputs/apk -type f -exec ls -lh {} +
+          ls -lh app/build/outputs/apk/debug/ || true
       - uses: actions/upload-artifact@v4
         with:
           name: VoiceReminder-APK
-          path: app/build/outputs/apk/debug/*.apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: warn
