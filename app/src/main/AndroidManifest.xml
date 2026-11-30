@@ -1,16 +1,13 @@
-<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
-    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
-    <uses-permission android:name="android.permission.WAKE_LOCK" />
-    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <application
         android:allowBackup="true"
-        android:label="المنبه الناطق"
-        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        android:label="VoiceReminder"
+        android:supportsRtl="true">
 
         <activity
             android:name=".MainActivity"
@@ -22,14 +19,14 @@
         </activity>
 
         <activity
-            android:name=".AlarmActivity"
-            android:exported="true"
-            android:showWhenLocked="true"
-            android:turnScreenOn="true"
-            android:launchMode="singleInstance" />
+            android:name=".ReminderAlertActivity"
+            android:exported="false"
+            android:showOnLockScreen="true"
+            android:turnScreenOn="true" />
 
         <receiver
             android:name=".AlarmReceiver"
-            android:exported="true" />
+            android:exported="false" />
+
     </application>
 </manifest>
